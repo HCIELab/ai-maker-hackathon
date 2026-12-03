@@ -3,12 +3,12 @@ VERSION:2.0
 PRODID:-//AI-Augmented Maker Hackathon//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:ai-maker-hackathon-iap-2027@hcielab.github.io
+UID:ai-maker-hackathon-iap-2027@hcie.csail.mit.edu
 DTSTAMP:20261203T000000Z
 DTSTART;TZID=America/New_York:20270120T090000
 DTEND;TZID=America/New_York:20270122T120000
 SUMMARY:AI-Augmented Maker Hackathon: From Ideas to Physical Objects
 LOCATION:Star Room (32-D463)\, Stata Center\, 32 Vassar Street\, Cambridge\, MA 02139
-DESCRIPTION:Three-day hands-on hackathon exploring AI-assisted design\, 3D modeling and 3D printing. https://hcielab.github.io/ai-maker-hackathon/
+DESCRIPTION:Three-day hands-on hackathon exploring AI-assisted design\, 3D modeling and 3D printing. https://hcie.csail.mit.edu/ai-maker-hackathon/
 END:VEVENT
 END:VCALENDAR
