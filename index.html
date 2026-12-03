@@ -87,24 +87,14 @@
   .btn svg { width: 16px; height: 16px; }
 
   /* Hero */
-  .hero { padding: 56px 0 72px; position: relative; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-  .hero h1 {
-    font-size: clamp(42px, 6.4vw, 78px);
-    line-height: .98;
-    letter-spacing: -.035em;
-    margin: 18px 0 14px;
-    font-weight: 700;
-  }
-  .hero h1 .hl { color: var(--accent); }
-  .hero .subtitle {
-    font-size: clamp(20px, 2.3vw, 26px);
-    font-weight: 500;
-    letter-spacing: -.015em;
-    color: var(--ink-2);
-    margin: 0 0 22px;
-  }
-  .hero .lede { font-size: 19px; color: var(--ink-2); max-width: 34em; margin: 0 0 30px; }
+  .hero { padding: 32px 0 72px; position: relative; overflow: hidden; }
+  .poster-hero { display: block; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(20,22,26,.5); }
+  .poster-hero img { width: 100%; height: auto; display: block; transition: transform .5s ease; }
+  .poster-hero:hover img { transform: scale(1.01); }
+  .hero-intro { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-top: 40px; }
+  .hero-intro .lede { font-size: 22px; line-height: 1.45; color: var(--ink); margin: 10px 0 0; max-width: 30em; letter-spacing: -.01em; }
+  .cta-col { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
   .cta-note { font-size: 14px; color: var(--muted); }
 
@@ -119,27 +109,6 @@
   .fact .v { font-weight: 600; font-size: 17px; line-height: 1.35; margin-top: 4px; }
   .fact .s { font-size: 14px; color: var(--muted); }
 
-  /* Printer illustration */
-  .printer { position: relative; aspect-ratio: 1 / 1.05; width: 100%; max-width: 440px; justify-self: end; }
-  .printer svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .layer { transform-box: fill-box; transform-origin: center; opacity: 0; animation: layerIn .35s ease-out forwards; }
-  @keyframes layerIn { from { opacity: 0; transform: scaleX(.6); } to { opacity: 1; transform: scaleX(1); } }
-  .nozzle-group { transition: transform .35s linear; }
-  .spark { animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .spark.s2 { animation-delay: .9s; }
-  .spark.s3 { animation-delay: 1.7s; }
-  @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
-  .prompt-chip {
-    position: absolute; left: -6%; top: 6%;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 10px 14px;
-    font-family: var(--mono); font-size: 13px; color: var(--ink-2);
-    box-shadow: 0 10px 30px -12px rgba(20,22,26,.25);
-    max-width: 230px;
-  }
-  .prompt-chip b { color: var(--accent-ink); font-weight: 500; }
-  .caret { display: inline-block; width: 7px; height: 14px; background: var(--ink-2); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
 
   /* Sections */
   section { padding: 88px 0; }
@@ -203,10 +172,6 @@
   .reel-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* Poster */
-  .poster-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; margin-top: 56px; }
-  .poster-row img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 24px 48px -24px rgba(20,22,26,.45); }
-  .poster-row h3 { font-size: 30px; line-height: 1.1; letter-spacing: -.02em; margin: 8px 0 10px; }
-  .poster-row p { margin: 0 0 22px; color: var(--ink-2); }
 
   /* Location */
   .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -256,15 +221,14 @@
   .reveal.in { opacity: 1; transform: none; }
 
   @media (max-width: 920px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .printer { justify-self: center; max-width: 360px; order: -1; }
-    .prompt-chip { left: 0; }
+    .hero-intro { grid-template-columns: 1fr; margin-top: 28px; }
+    .cta-col { align-items: flex-start; }
+    .poster-hero { border-radius: 14px; }
     .section-head, .about-body { grid-template-columns: 1fr; gap: 10px; }
     .pillars { grid-template-columns: 1fr 1fr; }
     .days, .perk-grid, .loc-grid { grid-template-columns: 1fr; }
     .register-card { grid-template-columns: 1fr; padding: 40px 28px; }
     .register-card .actions { justify-self: start; }
-    .poster-row { grid-template-columns: 1fr; gap: 24px; }
     .reel { padding-bottom: 48px; }
     .reel-frame { border-radius: 16px; }
     .foot-grid { grid-template-columns: 1fr; }
@@ -273,18 +237,16 @@
     body { font-size: 16px; }
     .wrap { padding: 0 16px; }
     .nav-links a:not(.btn) { display: none; }
-    .hero { padding-top: 28px; }
+    .hero { padding-top: 16px; }
+    .hero-intro .lede { font-size: 19px; }
     .facts { grid-template-columns: 1fr; }
     .fact, .fact + .fact { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line); }
     section { padding: 64px 0; }
     .pillars { grid-template-columns: 1fr; }
     .about-text p:first-child { font-size: 21px; }
     .about-text p { font-size: 18px; }
-    .prompt-chip { font-size: 12px; max-width: 190px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .layer { animation: none; opacity: 1; }
-    .spark, .caret { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
   }
@@ -308,73 +270,43 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">IAP 2027 · MIT CSAIL</div>
-      <h1>AI-Augmented <span class="hl">Maker</span> Hackathon</h1>
-      <p class="subtitle">From Ideas to Physical Objects</p>
-      <p class="lede">How can generative AI help us turn ideas into functional physical objects? Spend three days designing with AI, modeling in 3D and printing real prototypes.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPjDog6xCUNfkHcNyGM2v5wGkhXkJM1ymQwGXOXz3oXdgSgA/viewform" target="_blank" rel="noopener">
-          Apply to participate
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
+  <div class="wrap">
+    <h1 class="sr-only">AI-Augmented Maker Hackathon: From Ideas to Physical Objects</h1>
+    <a class="poster-hero" href="media/poster.jpg" target="_blank" rel="noopener">
+      <img src="media/poster.jpg" width="1304" height="741" fetchpriority="high" alt="Event poster: AI-Augmented Maker Hackathon, From Ideas to Physical Objects. Jan 20 to 22 in the Star Room (32-D463). Winners receive free 3D printers sponsored by Bambu Lab, and OpenAI API credits are provided by MIT MGAIC.">
+    </a>
+    <div class="hero-intro">
+      <div>
+        <div class="eyebrow">IAP 2027 · MIT CSAIL</div>
+        <p class="lede">How can generative AI help us turn ideas into functional physical objects? Spend three days designing with AI, modeling in 3D and printing real prototypes.</p>
+      </div>
+      <div class="cta-col">
+        <div class="cta-row">
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPjDog6xCUNfkHcNyGM2v5wGkhXkJM1ymQwGXOXz3oXdgSgA/viewform" target="_blank" rel="noopener">
+            Apply to participate
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="media/poster.jpg" download="AI-Maker-Hackathon-Poster.jpg">Download poster</a>
+        </div>
         <span class="cta-note">Space is limited · advance registration required</span>
       </div>
-      <div class="facts">
-        <div class="fact">
-          <div class="k">When</div>
-          <div class="v">Jan 20–22, 2027</div>
-          <div class="s">Wed 9:00 AM – Fri 12:00 PM</div>
-        </div>
-        <div class="fact">
-          <div class="k">Where</div>
-          <div class="v">Star Room, 32-D463</div>
-          <div class="s">Stata Center, MIT CSAIL</div>
-        </div>
-        <div class="fact">
-          <div class="k">Supported by</div>
-          <div class="v">Bambu Lab &amp; MIT MGAIC</div>
-          <div class="s">Prizes and API credits</div>
-        </div>
-      </div>
     </div>
-
-    <div class="printer" aria-hidden="true">
-      <div class="prompt-chip"><b>&gt;</b> <span id="typed"></span><span class="caret"></span></div>
-      <svg viewBox="0 0 400 420" id="printerSvg">
-        <defs>
-          <linearGradient id="bedG" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#14161a"/>
-          </linearGradient>
-        </defs>
-        <!-- frame -->
-        <rect x="30" y="30" width="340" height="370" rx="22" fill="#fffdf9" stroke="#d9d3c7"/>
-        <rect x="58" y="70" width="6" height="300" rx="3" fill="#d9d3c7"/>
-        <rect x="336" y="70" width="6" height="300" rx="3" fill="#d9d3c7"/>
-        <!-- gantry -->
-        <g id="gantry" transform="translate(0 307)">
-          <rect x="52" y="0" width="296" height="10" rx="5" fill="#14161a"/>
-          <g id="nozzle" class="nozzle-group" transform="translate(200 5)">
-            <rect x="-22" y="-16" width="44" height="30" rx="7" fill="#14161a"/>
-            <rect x="-6" y="14" width="12" height="10" rx="2" fill="#3d4149"/>
-            <path d="M-4 24 L4 24 L0 31 Z" fill="#2445f5"/>
-            <circle cx="0" cy="-1" r="4" fill="#2445f5"/>
-          </g>
-        </g>
-        <!-- object layers -->
-        <g id="layers"></g>
-        <!-- bed -->
-        <rect x="70" y="352" width="260" height="14" rx="4" fill="url(#bedG)"/>
-        <rect x="90" y="366" width="8" height="18" fill="#3d4149"/>
-        <rect x="302" y="366" width="8" height="18" fill="#3d4149"/>
-        <!-- sparks -->
-        <g fill="#0f766e">
-          <path class="spark" d="M318 108 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
-          <path class="spark s2" d="M96 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
-          <path class="spark s3" d="M300 200 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
-        </g>
-      </svg>
+    <div class="facts">
+      <div class="fact">
+        <div class="k">When</div>
+        <div class="v">Jan 20–22, 2027</div>
+        <div class="s">Wed 9:00 AM – Fri 12:00 PM</div>
+      </div>
+      <div class="fact">
+        <div class="k">Where</div>
+        <div class="v">Star Room, 32-D463</div>
+        <div class="s">Stata Center, MIT CSAIL</div>
+      </div>
+      <div class="fact">
+        <div class="k">Supported by</div>
+        <div class="v">Bambu Lab &amp; MIT MGAIC</div>
+        <div class="s">Prizes and API credits</div>
+      </div>
     </div>
   </div>
 </header>
@@ -530,15 +462,6 @@
         <a class="btn btn-ghost" href="mailto:jiaji@mit.edu">Questions? Email us</a>
       </div>
     </div>
-    <div class="poster-row reveal">
-      <a href="media/poster.jpg" target="_blank" rel="noopener"><img src="media/poster.jpg" width="1304" height="741" loading="lazy" alt="Event poster: AI-Augmented Maker Hackathon, From Ideas to Physical Objects. Jan 20 to 22 in the Star Room (32-D463). Winners receive free 3D printers sponsored by Bambu Lab, and OpenAI API credits are provided by MIT MGAIC."></a>
-      <div>
-        <div class="eyebrow">Event poster</div>
-        <h3>Share it with your friends</h3>
-        <p>Download the poster to post in your lab, dorm or group chat.</p>
-        <a class="btn btn-sm btn-ghost" href="media/poster.jpg" download="AI-Maker-Hackathon-Poster.jpg">Download poster</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -585,69 +508,6 @@
     els.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Printed vase: layers grow from the bed while the nozzle tracks the top layer
-  var NS = 'http://www.w3.org/2000/svg';
-  var g = document.getElementById('layers');
-  var nozzle = document.getElementById('nozzle');
-  var gantry = document.getElementById('gantry');
-  var N = 24, H = 9, gap = 2.2, cx = 200, baseY = 352;
-  var colors = ['#2445f5', '#3d5bf7', '#5874f8'];
-  function width(t) { return 70 + 95 * Math.sin(Math.PI * (0.15 + 0.75 * t)) - 38 * Math.exp(-Math.pow((t - 0.88) / 0.08, 2)); }
-  var layers = [];
-  for (var i = 0; i < N; i++) {
-    var w = width(i / (N - 1));
-    var r = document.createElementNS(NS, 'rect');
-    var y = baseY - (i + 1) * (H + gap) + gap;
-    r.setAttribute('x', (cx - w / 2).toFixed(1));
-    r.setAttribute('y', y.toFixed(1));
-    r.setAttribute('width', w.toFixed(1));
-    r.setAttribute('height', H);
-    r.setAttribute('rx', H / 2);
-    r.setAttribute('fill', colors[i % 3]);
-    r.setAttribute('class', 'layer');
-    layers.push({ el: r, y: y, w: w });
-  }
-
-  function place(i, side) {
-    var L = layers[i];
-    var x = side ? cx + L.w / 2 - 6 : cx - L.w / 2 + 6;
-    gantry.setAttribute('transform', 'translate(0 ' + (L.y - 34).toFixed(1) + ')');
-    nozzle.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 5)');
-  }
-
-  if (reduce) {
-    layers.forEach(function (L) { g.appendChild(L.el); });
-    place(N - 1, 1);
-  } else {
-    var i = 0;
-    var step = function () {
-      if (i === 0) { while (g.firstChild) g.removeChild(g.firstChild); }
-      g.appendChild(layers[i].el);
-      place(i, i % 2);
-      i++;
-      if (i < N) setTimeout(step, 380);
-      else setTimeout(function () { i = 0; step(); }, 3200);
-    };
-    step();
-  }
-
-  // Typed prompt
-  var prompts = ['design a cable organizer that clips to my desk', 'a phone stand shaped like a wave', 'a planter with a self-watering reservoir'];
-  var out = document.getElementById('typed');
-  if (reduce) { out.textContent = prompts[0]; return; }
-  var p = 0, c = 0, deleting = false;
-  (function type() {
-    var s = prompts[p];
-    if (!deleting) {
-      out.textContent = s.slice(0, ++c);
-      if (c === s.length) { deleting = true; return setTimeout(type, 2200); }
-      setTimeout(type, 45);
-    } else {
-      out.textContent = s.slice(0, --c);
-      if (c === 0) { deleting = false; p = (p + 1) % prompts.length; return setTimeout(type, 400); }
-      setTimeout(type, 18);
-    }
-  })();
 })();
 </script>
 </body>
