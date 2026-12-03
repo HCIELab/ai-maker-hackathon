@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Augmented Maker Hackathon · IAP 2027</title>
+<meta name="description" content="A three-day hands-on hackathon at MIT CSAIL exploring AI-assisted design, 3D modeling and 3D printing. January 20–22, 2027, Star Room (32-D463).">
+<meta property="og:title" content="AI-Augmented Maker Hackathon: From Ideas to Physical Objects">
+<meta property="og:description" content="January 20–22, 2027 at MIT CSAIL. Winners receive free 3D printers sponsored by Bambu Lab.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161a'/%3E%3Crect x='7' y='20' width='18' height='3' rx='1.5' fill='%23ff6a2b'/%3E%3Crect x='9' y='15' width='14' height='3' rx='1.5' fill='%23ff6a2b' opacity='.75'/%3E%3Crect x='11' y='10' width='10' height='3' rx='1.5' fill='%23ff6a2b' opacity='.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2ec;
+    --paper-2: #ebe6dc;
+    --card: #fffdf9;
+    --ink: #14161a;
+    --ink-2: #3d4149;
+    --muted: #6d7179;
+    --line: #d9d3c7;
+    --accent: #ff6a2b;
+    --accent-ink: #c2410c;
+    --teal: #0f766e;
+    --radius: 14px;
+    --max: 1120px;
+    --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
+  .brand-mark { width: 26px; height: 26px; flex: none; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .nav-links a:not(.btn) { text-decoration: none; color: var(--ink-2); }
+  .nav-links a:not(.btn):hover { color: var(--ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--ink); color: var(--paper);
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 1.5px solid var(--ink);
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .btn-sm { padding: 8px 16px; font-size: 14px; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 72px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero h1 {
+    font-size: clamp(42px, 6.4vw, 78px);
+    line-height: .98;
+    letter-spacing: -.035em;
+    margin: 18px 0 14px;
+    font-weight: 700;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero .subtitle {
+    font-size: clamp(20px, 2.3vw, 26px);
+    font-weight: 500;
+    letter-spacing: -.015em;
+    color: var(--ink-2);
+    margin: 0 0 22px;
+  }
+  .hero .lede { font-size: 19px; color: var(--ink-2); max-width: 34em; margin: 0 0 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .cta-note { font-size: 14px; color: var(--muted); }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 44px;
+    border-top: 1px solid var(--line);
+  }
+  .fact { padding: 16px 16px 0 0; }
+  .fact + .fact { padding-left: 16px; border-left: 1px solid var(--line); }
+  .fact .k { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .fact .v { font-weight: 600; font-size: 17px; line-height: 1.35; margin-top: 4px; }
+  .fact .s { font-size: 14px; color: var(--muted); }
+
+  /* Printer illustration */
+  .printer { position: relative; aspect-ratio: 1 / 1.05; width: 100%; max-width: 440px; justify-self: end; }
+  .printer svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .layer { transform-box: fill-box; transform-origin: center; opacity: 0; animation: layerIn .35s ease-out forwards; }
+  @keyframes layerIn { from { opacity: 0; transform: scaleX(.6); } to { opacity: 1; transform: scaleX(1); } }
+  .nozzle-group { transition: transform .35s linear; }
+  .spark { animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .spark.s2 { animation-delay: .9s; }
+  .spark.s3 { animation-delay: 1.7s; }
+  @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+  .prompt-chip {
+    position: absolute; left: -6%; top: 6%;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 14px;
+    font-family: var(--mono); font-size: 13px; color: var(--ink-2);
+    box-shadow: 0 10px 30px -12px rgba(20,22,26,.25);
+    max-width: 230px;
+  }
+  .prompt-chip b { color: var(--accent-ink); font-weight: 500; }
+  .caret { display: inline-block; width: 7px; height: 14px; background: var(--ink-2); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.03em; margin: 0; font-weight: 700; }
+  .section-head .eyebrow { padding-top: 10px; }
+
+  /* Perks */
+  .perks { padding: 0 0 24px; }
+  .perk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .perk {
+    border-radius: var(--radius);
+    padding: 30px 30px 28px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .perk.dark { background: var(--ink); color: var(--paper); }
+  .perk.light { background: var(--card); border: 1px solid var(--line); }
+  .perk .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+  .perk h3 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; margin: 4px 0 0; }
+  .perk.dark h3 .hl { color: var(--accent); }
+  .perk.light h3 .hl { color: var(--teal); }
+  .perk p { margin: 0; font-size: 16px; opacity: .8; max-width: 30em; }
+  .perk .icon { width: 44px; height: 44px; margin-bottom: 6px; }
+  .perk.dark::after {
+    content: ""; position: absolute; right: -40px; bottom: -40px; width: 200px; height: 200px;
+    background: repeating-linear-gradient(0deg, rgba(255,106,43,.22) 0 3px, transparent 3px 9px);
+    border-radius: 50%;
+  }
+
+  /* About */
+  .about-body { display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+  .about-text p { font-size: 20px; line-height: 1.55; color: var(--ink-2); margin: 0 0 20px; max-width: 36em; }
+  .about-text p:first-child { font-size: 24px; color: var(--ink); letter-spacing: -.01em; }
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+  .pillar { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .pillar .n { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); }
+  .pillar h4 { font-size: 19px; margin: 6px 0 6px; letter-spacing: -.01em; }
+  .pillar p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  /* Schedule */
+  .schedule { background: var(--paper-2); }
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .day {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; position: relative;
+  }
+  .day .date { display: flex; align-items: baseline; gap: 10px; }
+  .day .num { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+  .day .mon { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); line-height: 1.3; }
+  .day h4 { font-size: 20px; margin: 18px 0 6px; letter-spacing: -.01em; }
+  .day p { margin: 0; color: var(--muted); font-size: 15px; }
+  .day .time { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+  .day.final { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .day.final .mon, .day.final p { color: rgba(245,242,236,.7); }
+  .day.final .time { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+
+  /* Location */
+  .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .loc-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .loc-card h3 { font-size: 26px; margin: 8px 0 4px; letter-spacing: -.02em; }
+  .loc-card address { font-style: normal; color: var(--ink-2); margin: 10px 0 22px; }
+  .loc-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; }
+  .loc-card dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 3px; }
+  .loc-card dd { margin: 0; font-weight: 500; }
+  .map-art { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card); min-height: 260px; position: relative; }
+  .map-art svg { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
+
+  /* Register */
+  .register { padding: 0 0 96px; }
+  .register-card {
+    background: var(--accent); color: var(--ink);
+    border-radius: 22px; padding: 56px;
+    display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: end;
+    position: relative; overflow: hidden;
+  }
+  .register-card::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(20,22,26,.06) 0 2px, transparent 2px 10px);
+    pointer-events: none;
+  }
+  .register-card > * { position: relative; }
+  .register-card h2 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1; letter-spacing: -.035em; margin: 10px 0 16px; }
+  .register-card p { margin: 0; font-size: 18px; max-width: 30em; }
+  .register-card .eyebrow { color: rgba(20,22,26,.7); }
+  .register-card .actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; justify-self: end; }
+  .register-card .btn { background: var(--ink); color: var(--paper); font-size: 18px; padding: 16px 28px; }
+  .register-card .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .register-card .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); font-size: 15px; padding: 10px 18px; }
+  .register-card .btn-ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 48px 0 56px; font-size: 15px; color: var(--ink-2); }
+  .foot-grid { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 32px; }
+  footer h5 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin: 0 0 10px; }
+  footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  footer a:hover { text-decoration-color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--card); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .printer { justify-self: center; max-width: 360px; order: -1; }
+    .prompt-chip { left: 0; }
+    .section-head, .about-body { grid-template-columns: 1fr; gap: 10px; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    .days, .perk-grid, .loc-grid { grid-template-columns: 1fr; }
+    .register-card { grid-template-columns: 1fr; padding: 40px 28px; }
+    .register-card .actions { justify-self: start; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    .nav-links a:not(.btn) { display: none; }
+    .hero { padding-top: 28px; }
+    .facts { grid-template-columns: 1fr; }
+    .fact, .fact + .fact { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    section { padding: 64px 0; }
+    .pillars { grid-template-columns: 1fr; }
+    .about-text p:first-child { font-size: 21px; }
+    .about-text p { font-size: 18px; }
+    .prompt-chip { font-size: 12px; max-width: 190px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .layer { animation: none; opacity: 1; }
+    .spark, .caret { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14161a"/><rect x="7" y="20" width="18" height="3" rx="1.5" fill="#ff6a2b"/><rect x="9" y="15" width="14" height="3" rx="1.5" fill="#ff6a2b" opacity=".75"/><rect x="11" y="10" width="10" height="3" rx="1.5" fill="#ff6a2b" opacity=".5"/></svg>
+      <span>AI Maker Hackathon</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#location">Location</a>
+      <a class="btn btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLScPjDog6xCUNfkHcNyGM2v5wGkhXkJM1ymQwGXOXz3oXdgSgA/viewform" target="_blank" rel="noopener">Register</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">IAP 2027 · MIT CSAIL</div>
+      <h1>AI-Augmented <span class="hl">Maker</span> Hackathon</h1>
+      <p class="subtitle">From Ideas to Physical Objects</p>
+      <p class="lede">How can generative AI help us turn ideas into functional physical objects? Spend three days designing with AI, modeling in 3D and printing real prototypes.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPjDog6xCUNfkHcNyGM2v5wGkhXkJM1ymQwGXOXz3oXdgSgA/viewform" target="_blank" rel="noopener">
+          Apply to participate
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <span class="cta-note">Space is limited · advance registration required</span>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <div class="k">When</div>
+          <div class="v">Jan 20–22, 2027</div>
+          <div class="s">Wed 9:00 AM – Fri 12:00 PM</div>
+        </div>
+        <div class="fact">
+          <div class="k">Where</div>
+          <div class="v">Star Room, 32-D463</div>
+          <div class="s">Stata Center, MIT CSAIL</div>
+        </div>
+        <div class="fact">
+          <div class="k">Supported by</div>
+          <div class="v">Bambu Lab &amp; MIT MGAIC</div>
+          <div class="s">Prizes and API credits</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="printer" aria-hidden="true">
+      <div class="prompt-chip"><b>&gt;</b> <span id="typed"></span><span class="caret"></span></div>
+      <svg viewBox="0 0 400 420" id="printerSvg">
+        <defs>
+          <linearGradient id="bedG" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#14161a"/>
+          </linearGradient>
+        </defs>
+        <!-- frame -->
+        <rect x="30" y="30" width="340" height="370" rx="22" fill="#fffdf9" stroke="#d9d3c7"/>
+        <rect x="58" y="70" width="6" height="300" rx="3" fill="#d9d3c7"/>
+        <rect x="336" y="70" width="6" height="300" rx="3" fill="#d9d3c7"/>
+        <!-- gantry -->
+        <g id="gantry" transform="translate(0 307)">
+          <rect x="52" y="0" width="296" height="10" rx="5" fill="#14161a"/>
+          <g id="nozzle" class="nozzle-group" transform="translate(200 5)">
+            <rect x="-22" y="-16" width="44" height="30" rx="7" fill="#14161a"/>
+            <rect x="-6" y="14" width="12" height="10" rx="2" fill="#3d4149"/>
+            <path d="M-4 24 L4 24 L0 31 Z" fill="#ff6a2b"/>
+            <circle cx="0" cy="-1" r="4" fill="#ff6a2b"/>
+          </g>
+        </g>
+        <!-- object layers -->
+        <g id="layers"></g>
+        <!-- bed -->
+        <rect x="70" y="352" width="260" height="14" rx="4" fill="url(#bedG)"/>
+        <rect x="90" y="366" width="8" height="18" fill="#3d4149"/>
+        <rect x="302" y="366" width="8" height="18" fill="#3d4149"/>
+        <!-- sparks -->
+        <g fill="#0f766e">
+          <path class="spark" d="M318 108 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+          <path class="spark s2" d="M96 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+          <path class="spark s3" d="M300 200 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="perks" aria-label="Prizes and credits">
+  <div class="wrap perk-grid">
+    <div class="perk dark reveal">
+      <svg class="icon" viewBox="0 0 44 44" fill="none" stroke="#ff6a2b" stroke-width="2" aria-hidden="true"><rect x="7" y="6" width="30" height="32" rx="5"/><path d="M7 14h30"/><path d="M19 14v6h6v-6"/><rect x="14" y="30" width="16" height="3" rx="1.5" fill="#ff6a2b" stroke="none"/><rect x="16" y="25.5" width="12" height="3" rx="1.5" fill="#ff6a2b" stroke="none" opacity=".6"/></svg>
+      <div class="tag">Prizes · Sponsored by Bambu Lab</div>
+      <h3>Winners receive <span class="hl">free 3D printers</span></h3>
+      <p>The hackathon concludes with a final showcase and an awards ceremony.</p>
+    </div>
+    <div class="perk light reveal">
+      <svg class="icon" viewBox="0 0 44 44" fill="none" stroke="#0f766e" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="34" height="26" rx="5"/><path d="M12 18l5 4-5 4M21 27h10"/></svg>
+      <div class="tag">Credits · Supported by MIT MGAIC</div>
+      <h3><span class="hl">OpenAI API credits</span> for every MIT participant</h3>
+      <p>Provided to participants with MIT email addresses, supported by the MIT Generative AI Impact Consortium.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-body">
+      <div class="eyebrow">About the event</div>
+      <div class="about-text reveal">
+        <p>The AI-Augmented Maker Hackathon is a three-day hands-on event exploring the intersection of artificial intelligence, computational design and digital fabrication.</p>
+        <p>Participants will use AI-assisted design tools, 3D modeling and advanced 3D printing technologies to transform their ideas into physical prototypes.</p>
+        <p>Through hands-on experimentation, you will explore how AI can augment human creativity, accelerate design iterations and support the development of functional objects, while critically reflecting on the role of human agency in AI-assisted making.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><div class="n">01</div><h4>AI-assisted design</h4><p>Use generative AI tools to explore and refine ideas.</p></div>
+      <div class="pillar reveal"><div class="n">02</div><h4>3D modeling</h4><p>Turn concepts into computational designs ready to fabricate.</p></div>
+      <div class="pillar reveal"><div class="n">03</div><h4>3D printing</h4><p>Print, test and iterate on functional physical prototypes.</p></div>
+      <div class="pillar reveal"><div class="n">04</div><h4>Human agency</h4><p>Reflect critically on the role of people in AI-assisted making.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Schedule</div>
+      <h2>Three days, idea to object</h2>
+    </div>
+    <div class="days">
+      <div class="day reveal">
+        <div class="date"><span class="num">20</span><span class="mon">January<br>Wednesday</span></div>
+        <h4>Day 1 · Hacking begins</h4>
+        <p>Form ideas and start designing with AI.</p>
+        <span class="time">Starts 9:00 AM</span>
+      </div>
+      <div class="day reveal">
+        <div class="date"><span class="num">21</span><span class="mon">January<br>Thursday</span></div>
+        <h4>Day 2 · Design, print, iterate</h4>
+        <p>Model, fabricate and refine your prototypes.</p>
+        <span class="time">Full day</span>
+      </div>
+      <div class="day final reveal">
+        <div class="date"><span class="num">22</span><span class="mon">January<br>Friday</span></div>
+        <h4>Day 3 · Showcase &amp; awards</h4>
+        <p>Present your physical objects at the final showcase and awards ceremony.</p>
+        <span class="time">Ends 12:00 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Location</div>
+      <h2>Join us at Stata</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <div class="eyebrow">MIT CSAIL</div>
+        <h3>Star Room (32-D463)</h3>
+        <address>Stata Center, 32 Vassar Street<br>Cambridge, MA 02139</address>
+        <dl>
+          <dt>Dates</dt><dd>January 20–22, 2027</dd>
+          <dt>Start</dt><dd>Wed, Jan 20 · 9:00 AM</dd>
+          <dt>End</dt><dd>Fri, Jan 22 · 12:00 PM (noon)</dd>
+        </dl>
+        <div class="cta-row" style="margin-top:26px">
+          <a class="btn btn-sm btn-ghost" href="https://www.google.com/maps/search/?api=1&query=32+Vassar+Street+Cambridge+MA+02139" target="_blank" rel="noopener">Open in Maps</a>
+          <a class="btn btn-sm btn-ghost" href="event.ics" download>Add to calendar</a>
+        </div>
+      </div>
+      <div class="map-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 500 320" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="320" fill="#ebe6dc"/>
+          <g stroke="#fffdf9" stroke-width="14" fill="none" stroke-linecap="round">
+            <path d="M-20 210 L520 150"/>
+            <path d="M140 -20 L200 340"/>
+            <path d="M360 -20 L330 340"/>
+          </g>
+          <g stroke="#d9d3c7" stroke-width="5" fill="none">
+            <path d="M-20 80 L520 40"/>
+            <path d="M-20 290 L520 260"/>
+            <path d="M60 -20 L90 340"/>
+            <path d="M450 -20 L430 340"/>
+          </g>
+          <g fill="#d9d3c7">
+            <rect x="215" y="60" width="95" height="70" rx="6"/>
+            <rect x="215" y="178" width="100" height="60" rx="6"/>
+            <rect x="365" y="70" width="55" height="60" rx="6"/>
+            <rect x="95" y="100" width="40" height="80" rx="6"/>
+          </g>
+          <text x="20" y="200" font-family="IBM Plex Mono, monospace" font-size="12" fill="#6d7179" transform="rotate(-6 20 200)">VASSAR ST</text>
+          <!-- Stata -->
+          <g transform="translate(262 96)">
+            <path d="M-38 -26 L-6 -36 L30 -22 L38 18 L4 30 L-34 20 Z" fill="#14161a"/>
+            <path d="M-6 -36 L10 -48 L30 -22" fill="#ff6a2b"/>
+            <circle r="10" cx="0" cy="-2" fill="#ff6a2b"/>
+            <circle r="4" cx="0" cy="-2" fill="#14161a"/>
+          </g>
+          <g transform="translate(262 150)">
+            <rect x="-58" y="-2" width="116" height="26" rx="13" fill="#14161a"/>
+            <text x="0" y="15" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#f5f2ec">Stata · 32-D463</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="register">
+  <div class="wrap">
+    <div class="register-card reveal">
+      <div>
+        <div class="eyebrow">Registration</div>
+        <h2>Bring an idea. Leave with an object.</h2>
+        <p>Space is limited and advance registration is required. Selected applicants will be notified by email.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPjDog6xCUNfkHcNyGM2v5wGkhXkJM1ymQwGXOXz3oXdgSgA/viewform" target="_blank" rel="noopener">
+          Register now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="mailto:jiaji@mit.edu">Questions? Email us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h5>Contact</h5>
+      <a href="mailto:jiaji@mit.edu">jiaji@mit.edu</a>
+    </div>
+    <div>
+      <h5>Supported by</h5>
+      Bambu Lab<br>MIT Generative AI Impact Consortium (MGAIC)
+    </div>
+    <div>
+      <h5>Topics</h5>
+      <div class="tags">
+        <span>Generative AI</span><span>3D Printing</span><span>Digital Fabrication</span><span>Computational Design</span><span>3D Modeling</span><span>Rapid Prototyping</span><span>Design + Making</span><span>Hackathon</span><span>IAP 2027</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav border on scroll
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Printed vase: layers grow from the bed while the nozzle tracks the top layer
+  var NS = 'http://www.w3.org/2000/svg';
+  var g = document.getElementById('layers');
+  var nozzle = document.getElementById('nozzle');
+  var gantry = document.getElementById('gantry');
+  var N = 24, H = 9, gap = 2.2, cx = 200, baseY = 352;
+  var colors = ['#ff6a2b', '#ff7d45', '#ff905f'];
+  function width(t) { return 70 + 95 * Math.sin(Math.PI * (0.15 + 0.75 * t)) - 38 * Math.exp(-Math.pow((t - 0.88) / 0.08, 2)); }
+  var layers = [];
+  for (var i = 0; i < N; i++) {
+    var w = width(i / (N - 1));
+    var r = document.createElementNS(NS, 'rect');
+    var y = baseY - (i + 1) * (H + gap) + gap;
+    r.setAttribute('x', (cx - w / 2).toFixed(1));
+    r.setAttribute('y', y.toFixed(1));
+    r.setAttribute('width', w.toFixed(1));
+    r.setAttribute('height', H);
+    r.setAttribute('rx', H / 2);
+    r.setAttribute('fill', colors[i % 3]);
+    r.setAttribute('class', 'layer');
+    layers.push({ el: r, y: y, w: w });
+  }
+
+  function place(i, side) {
+    var L = layers[i];
+    var x = side ? cx + L.w / 2 - 6 : cx - L.w / 2 + 6;
+    gantry.setAttribute('transform', 'translate(0 ' + (L.y - 34).toFixed(1) + ')');
+    nozzle.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 5)');
+  }
+
+  if (reduce) {
+    layers.forEach(function (L) { g.appendChild(L.el); });
+    place(N - 1, 1);
+  } else {
+    var i = 0;
+    var step = function () {
+      if (i === 0) { while (g.firstChild) g.removeChild(g.firstChild); }
+      g.appendChild(layers[i].el);
+      place(i, i % 2);
+      i++;
+      if (i < N) setTimeout(step, 380);
+      else setTimeout(function () { i = 0; step(); }, 3200);
+    };
+    step();
+  }
+
+  // Typed prompt
+  var prompts = ['design a cable organizer that clips to my desk', 'a phone stand shaped like a wave', 'a planter with a self-watering reservoir'];
+  var out = document.getElementById('typed');
+  if (reduce) { out.textContent = prompts[0]; return; }
+  var p = 0, c = 0, deleting = false;
+  (function type() {
+    var s = prompts[p];
+    if (!deleting) {
+      out.textContent = s.slice(0, ++c);
+      if (c === s.length) { deleting = true; return setTimeout(type, 2200); }
+      setTimeout(type, 45);
+    } else {
+      out.textContent = s.slice(0, --c);
+      if (c === 0) { deleting = false; p = (p + 1) % prompts.length; return setTimeout(type, 400); }
+      setTimeout(type, 18);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
