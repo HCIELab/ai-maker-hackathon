@@ -118,6 +118,27 @@
   .fact .v { font-size: 17px; line-height: 1.3; }
   .fact .s { font-size: 14px; opacity: .78; }
 
+  .sponsors { background: #fff; padding: 20px 0 24px; }
+  .sponsors h2 { font: 500 14px/1.3 var(--sans); color: var(--on-fg); letter-spacing: .01em; }
+  .partners { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.25fr; margin: 16px 0 0; padding: 0; }
+  .partners li { font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+  .partners li + li { border-left: 1px solid var(--hair); padding-left: 2vw; }
+  .partners strong { display: flex; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 5px; color: var(--ink); font: 600 clamp(20px, 1.9vw, 26px)/1.1 var(--display); letter-spacing: -.03em; }
+  .partners li:last-child strong { font: bold 17px/1 var(--sans); }
+  .rednote { padding: 5px 10px 6px; border-radius: 99px; background: #ec1538; color: white; letter-spacing: 0; }
+  @media (max-height: 870px), (max-width: 960px) {
+    .print { margin: 18px 0 0; }
+    .hero-row + .facts { margin-top: 20px; padding: 0 0 22px; }
+  }
+  @media (max-width: 960px) {
+    .partners { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+    .partners li:nth-child(odd) { border: none; padding: 0 8px 0 0; }
+    .nav-links { gap: 12px; }
+    [data-logos="2"] .brand span { display: none; }
+  }
+  @media (min-width: 561px) and (max-width: 735px) {
+    [data-logos="2"] .logos[data-slot="nav"] { display: none; }
+  }
   /* Paper sections */
   section { padding: clamp(64px, 9vw, 120px) 0; scroll-margin-top: 60px; }
   .cols { display: grid; grid-template-columns: minmax(150px, 1fr) 3.4fr; gap: 20px 32px; }
@@ -207,7 +228,16 @@
     body { font-size: 16px; }
     .nav-links a:not(.btn) { display: none; }
     [data-logos="2"] .brand span { display: none; }
-    .facts { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; column-gap: 8px; }
+    .fact .v { font-size: 15px; }
+    .fact .s { font-size: 12px; }
+    .fact:last-child { display: none; }
+    .sponsors { padding: 15px 0; }
+    .partners { margin-top: 10px; row-gap: 12px; }
+    .partners li { font-size: 12px; }
+    .partners strong { font-size: 18px; min-height: 24px; gap: 4px; flex-wrap: wrap; }
+    .partners li:last-child strong { font-size: 13px; }
+    .rednote { padding: 4px 6px 5px; }
     .hero-row { grid-template-columns: 1fr; }
     .hero-row > * { grid-column: 1 !important; grid-row: auto !important; }
     .pillars { grid-template-columns: 1fr; }
@@ -235,6 +265,7 @@
     <div class="logos" data-slot="nav"><a href="https://mit.edu/" target="_blank" rel="noopener" aria-label="MIT"><i class="logo" style="--src:url(logos/mit.svg);--r:1.934"></i></a><a href="https://www.csail.mit.edu/" target="_blank" rel="noopener" aria-label="MIT CSAIL"><i class="logo" style="--src:url(logos/csail.svg);--r:1.744;--k:1.7"></i></a><a href="https://hcie.csail.mit.edu/" target="_blank" rel="noopener" aria-label="HCI Engineering Group"><i class="logo" style="--src:url(logos/hcie.svg);--r:1.207;--k:1.15"></i></a></div>
     <div class="nav-links">
       <a href="#about">About</a>
+      <a href="#sponsors">Sponsors</a>
       <a href="#schedule">Schedule</a>
       <a href="#location">Location</a>
       <a class="btn sm" href="https://docs.google.com/forms/d/e/1FAIpQLScPjDog6xCUNfkHcNyGM2v5wGkhXkJM1ymQwGXOXz3oXdgSgA/viewform" target="_blank" rel="noopener"><span>Register</span></a>
@@ -275,12 +306,24 @@
         <div class="s">Stata Center, MIT CSAIL</div>
       </div>
       <div class="fact">
-        <div class="v">Bambu Lab &amp; MIT MGAIC</div>
-        <div class="s">Prizes and API credits</div>
+        <div class="v">3D printers &amp; API credits</div>
+        <a class="s" href="#sponsors">Meet our sponsors &amp; partners ↓</a>
       </div>
     </div>
   </div>
 </header>
+
+<section class="sponsors" id="sponsors" aria-labelledby="sponsors-title">
+  <div class="wrap">
+    <h2 id="sponsors-title">Sponsors &amp; Partners</h2>
+    <ul class="partners">
+      <li><strong>Bambu Lab</strong>3D printers for winners</li>
+      <li><strong>MIT MGAIC</strong>OpenAI API credits</li>
+      <li><strong>Seeed Studio</strong>Development boards &amp; hardware</li>
+      <li><strong><span class="rednote" lang="zh-CN">小红书科技</span> #TECHIRL</strong>Community and Outreach Partner</li>
+    </ul>
+  </div>
+</section>
 
 <section class="reel" id="reelSection" aria-label="Inspiration: 3D printed objects from the HCI Engineering Group">
   <div class="mosaic" id="mosaic" aria-label="Short clips of 3D printed research objects from the HCI Engineering Group">
@@ -418,7 +461,7 @@
     </div>
     <div>
       <div class="label">Supported by</div>
-      Bambu Lab<br>MIT Generative AI Impact Consortium (MGAIC)
+      Bambu Lab<br>MIT Generative AI Impact Consortium (MGAIC)<br>Seeed Studio<br><span lang="zh-CN">小红书科技</span> #TECHIRL
     </div>
     <div>
       <div class="label">Topics</div>
